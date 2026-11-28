@@ -15,3 +15,7 @@
 ## ADR-004: Strict Grounding & Anti-Hallucination Policy
 - **Context:** Unconstrained LLMs fabricate policy answers when internal documentation is missing.
 - **Decision:** Enforce structured JSON responses (`grounded`, `citations`, `answer`) instructing `gpt-5-mini` to cite exact chunk IDs and explicitly refuse out-of-scope queries.
+
+## ADR-005: Defense-in-Depth AI Guardrails & PII Sanitization
+- **Context:** RAG platforms face two critical enterprise risks: prompt injection (both direct user jailbreaks and indirect attacks hidden in retrieved documents) and inadvertent PII leakage into embeddings or LLM prompts.
+- **Decision:** Enforce synchronous **Azure AI Content Safety Prompt Shields** on both incoming queries and retrieved context chunks, and redact PII via **Azure AI Language** before LLM inference or audio transcript storage.

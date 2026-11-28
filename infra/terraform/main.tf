@@ -30,3 +30,34 @@ resource "azurerm_search_service" "rag_search" {
   local_authentication_enabled  = true
   public_network_access_enabled = true
 }
+
+
+# 3. Responsible AI & Multi-Modal Services (Free F0 Tier + Zero-Key Local Auth Disabled)
+resource "azurerm_cognitive_account" "content_safety" {
+  name                  = "cs-rag-anand-01"
+  location              = azurerm_resource_group.rg.location
+  resource_group_name   = azurerm_resource_group.rg.name
+  kind                  = "ContentSafety"
+  sku_name              = "F0"
+  custom_subdomain_name = "cs-rag-anand-01"
+  local_auth_enabled    = false
+}
+
+resource "azurerm_cognitive_account" "language" {
+  name                  = "lang-rag-anand-01"
+  location              = azurerm_resource_group.rg.location
+  resource_group_name   = azurerm_resource_group.rg.name
+  kind                  = "TextAnalytics"
+  sku_name              = "F0"
+  custom_subdomain_name = "lang-rag-anand-01"
+  local_auth_enabled    = false
+}
+
+resource "azurerm_cognitive_account" "speech" {
+  name                  = "spch-rag-anand-01"
+  location              = azurerm_resource_group.rg.location
+  resource_group_name   = azurerm_resource_group.rg.name
+  kind                  = "SpeechServices"
+  sku_name              = "F0"
+  custom_subdomain_name = "spch-rag-anand-01"
+}
