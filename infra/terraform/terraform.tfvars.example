@@ -1,0 +1,5 @@
+location             = "eastus"
+resource_group_name  = "rg-genai-rag-dev"
+storage_account_name = "stragcompanydev01"
+search_service_name  = "srch-rag-company-dev-01"
+search_sku           = "free"

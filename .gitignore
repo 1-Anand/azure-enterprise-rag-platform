@@ -1,0 +1,33 @@
+# Python & Virtual Environments
+.venv/
+venv/
+ENV/
+**/__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Sensitive Secrets & Environment Variables
+.env
+*.env
+!.env.example
+*.key
+*.pem
+*.pfx
+
+# Terraform Local State & Credentials
+**/.terraform/
+.terraform.lock.hcl
+**/*.tfstate
+**/*.tfstate.*
+**/*.tfvars
+!**/*.tfvars.example
+crash.log
+crash.*.log
+
+# System & IDE Metadata
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
