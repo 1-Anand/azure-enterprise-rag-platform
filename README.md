@@ -9,6 +9,9 @@ An enterprise **Retrieval-Augmented Generation (RAG)** platform built on **Azure
 
 ## Architecture
 
+
+![Azure Enterprise RAG Platform Architecture](docs/images/architecture.gif)
+
 ```mermaid
 flowchart TD
     Blob["Azure Blob Storage<br/>knowledge-docs Container"] -->|Entra ID: Storage Blob Data Reader| Ingest["Ingestion Pipeline<br/>Sliding-Window Chunking 500/100"]
