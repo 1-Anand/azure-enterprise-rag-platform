@@ -9,8 +9,17 @@ An enterprise **Retrieval-Augmented Generation (RAG)** platform built on **Azure
 
 ## Architecture
 
+### End-to-End Platform Architecture
+*Full production architecture: ingestion, Content Safety Prompt Shields, Language PII/Sentiment, Speech STT (`/analyze-audio`), AKS + KEDA scaling, and standalone Agent CLI.*
 
-![Azure Enterprise RAG Platform Architecture](docs/images/architecture.gif)
+<p align="center">
+  <img src="docs/images/architecture.gif" alt="Azure Enterprise RAG Platform Architecture" width="100%" />
+</p>
+
+---
+
+### Core RAG Retrieval Flow (Step-by-Step)
+*Focused view of the core `ingest.py` → Azure AI Search (Hybrid BM25 + HNSW) → `gpt-5-mini` grounded citation pipeline.*
 
 ```mermaid
 flowchart TD
